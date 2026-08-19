@@ -49,6 +49,22 @@ const events = [
     date: "JUNE 2026",
     desc: "An insightful session on the fundamentals of Automation and IoT, exploring key concepts and real-world applications of emerging technologies.",
     img: "/events/EV_05.jpg"
+  },
+  {
+    id: "EV-06",
+    title:"Infographics Competition",
+    type: "Competition",
+    date: "JUNE 2026",
+    desc: "A creative competition encouraging participants to present ideas and information through engaging,visually appealing infographics.",
+    img: "/events/EV_06.jpeg"
+  },
+  {
+    id: "EV-07",
+    title: "BrainVolt-Quiz Competition",
+    type: "Competition",
+    date: "AUG 2026",
+    desc: "An exciting quiz competition challenging participants knowledge of current affairs and technology.",
+    img: "/events/EV_07.jpeg"
   }
 ];
 
