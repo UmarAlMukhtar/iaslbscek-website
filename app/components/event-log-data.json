@@ -24,6 +24,8 @@
   },
   {
     "slug": "connected-autonomy-2026",
+    "image": "/events/rail-covers/connected-autonomy-2026-poster-no-qr.png",
+    "imageAlt": "Connected Autonomy session poster featuring Ujwal Uthaman.",
     "title": "Connected Autonomy — How Vehicles Sense, Think & Communicate",
     "dateLabel": "14 November 2026",
     "summary": "This technical session explored autonomous vehicle perception, communication, decision-making and real-world safety challenges.",
@@ -33,6 +35,8 @@
   },
   {
     "slug": "soldering-workshop-2026",
+    "image": "/events/rail-covers/soldering-workshop-2026.webp",
+    "imageAlt": "Learn, Solder, Create workshop poster.",
     "title": "Soldering Workshop — Learn. Solder. Create.",
     "dateLabel": "4 November 2026",
     "summary": "The workshop was announced to cover electronic component identification, soldering techniques and practical PCB soldering.",
@@ -42,6 +46,8 @@
   },
   {
     "slug": "zero2one-part-2-2026",
+    "image": "/events/rail-covers/zero2one-part-2-2026.webp",
+    "imageAlt": "ZERO2ONE Build Your First Project Part 2 workshop poster.",
     "title": "ZERO2ONE — Build Your First Project, Part 2",
     "dateLabel": "28 October 2026",
     "summary": "The second session was announced as a follow-up for students who had registered for the first ZERO2ONE workshop.",
@@ -51,6 +57,8 @@
   },
   {
     "slug": "zero2one-2026",
+    "image": "/events/rail-covers/zero2one-2026-poster-no-qr.png",
+    "imageAlt": "ZERO2ONE Build Your First Project workshop poster.",
     "title": "ZERO2ONE — Build Your First Project",
     "dateLabel": "14 October 2026",
     "summary": "Announced as part of IEEE Day, this workshop invited students to build their first project.",
@@ -60,6 +68,8 @@
   },
   {
     "slug": "re-campus-2026",
+    "image": "/events/rail-covers/re-campus-2026-poster-no-qr.png",
+    "imageAlt": "RE:Campus ’26 Campus Innovation Challenge poster.",
     "title": "RE:Campus ’26 — Campus Innovation Challenge",
     "dateLabel": "11–16 October 2026",
     "summary": "The IEEE Day innovation challenge invited campus ideas. Its announcement offered reimbursement of up to ₹5,000 toward hardware costs for an implemented winning idea.",
@@ -79,6 +89,8 @@
   },
   {
     "slug": "aircraft-electrification-2026",
+    "image": "/events/rail-covers/aircraft-electrification-2026-poster-no-qr.png",
+    "imageAlt": "Aircraft Electrification and Its Challenges session poster.",
     "title": "Aircraft Electrification and Its Challenges",
     "dateLabel": "28 September 2026",
     "summary": "This Distinguished Lecture Program was announced to cover electrical systems, equipment health monitoring and electrification challenges in modern aircraft.",
@@ -88,6 +100,8 @@
   },
   {
     "slug": "the-last-shift-2026",
+    "image": "/events/rail-covers/the-last-shift-2026.webp",
+    "imageAlt": "The Last Shift event poster.",
     "title": "The Last Shift — Bridging Students, Industry & Opportunities",
     "dateLabel": "27 September 2026",
     "summary": "Announced as part of NOVICIA, this session focused on connecting students with industry and career opportunities.",
@@ -97,6 +111,8 @@
   },
   {
     "slug": "brainvolt-2026",
+    "image": "/events/rail-covers/brainvolt-2026-poster-no-qr.png",
+    "imageAlt": "BRAINVOLT IEEE IAS quiz competition announcement poster.",
     "title": "BRAINVOLT — IEEE IAS Quiz Competition",
     "dateLabel": "19 August 2026",
     "summary": "BRAINVOLT tested participants’ knowledge of current affairs and technology. The chapter published a recap and announced five prize placements.",
@@ -115,6 +131,8 @@
   },
   {
     "slug": "infographics-competition-2026",
+    "image": "/events/rail-covers/infographics-competition-2026-poster-no-qr.png",
+    "imageAlt": "Infographics Competition poster.",
     "title": "Infographics Competition",
     "dateLabel": "June 2026",
     "summary": "Participants presented ideas and information as visual infographics.",
