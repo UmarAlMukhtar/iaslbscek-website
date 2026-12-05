@@ -63,7 +63,7 @@ const execomByYear: Record<string, YearData> = {
     label: "2026",
     tag: "LBSCEK_IAS_OFFICERS_2026",
     members: [
-      { name: "Dr. Sarith Divakar M", role: "Faculty Advisor", dept: "Asst. Prof CSE", id: "STK-00", image: "/images/SDM.png", linkedin: "https://www.linkedin.com/in/sarithdivakarm/" },
+      { name: "Prof. Anish Joseph Jacob", role: "Faculty Advisor", dept: "Assistant Professor, EEE", id: "STK-00", image: "/images/anish-joseph-jacob-clear.png" },
       { name: "KE Nandagopal", role: "Mentor", dept: "IEEE IAS SBC Past Chair", id: "STK-01", image: "/images/KE.png", linkedin: "https://www.linkedin.com/in/kenandagopal/" },
       { name: "Fathima Basheer MTP", role: "Chairperson", dept: "S7 CSE", id: "STK-02", image: "/images/MTP.png", linkedin: "https://www.linkedin.com/in/fathimabasheermtp/" },
       { name: "Mohammed Zain", role: "Vice Chairperson", dept: "S7 EEE", id: "STK-03", image: "/images/zai.png", linkedin: "https://www.linkedin.com/in/zainm5158/" },

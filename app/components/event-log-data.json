@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "align-2026",
+    "title": "ALIGN ’26 — Academia Linking Industry for Growth & Networks",
+    "dateLabel": "18 December 2026",
+    "summary": "An industry–academia conclave. The event was rescheduled from 19 September 2026. See the official event site for the schedule and participation details.",
+    "categoryLabel": "Conclave",
+    "venue": "LBS College of Engineering, Kasaragod",
+    "href": "https://align-26.vercel.app/",
+    "image": "/events/rail-covers/align-2026-poster.png",
+    "imageAlt": "ALIGN ’26 industry–academia conclave poster.",
+    "endOn": "2026-12-18"
+  },
+  {
+    "slug": "move-india-pullanhiod-2026",
+    "title": "IEEE MOVE India STEM Kit Outreach Program — Pullanhiod ALP School",
+    "dateLabel": "18 November 2026",
+    "summary": "The second school visit was announced as part of the IEEE MOVE India STEM Kit series on climate and sustainability.",
+    "categoryLabel": "Outreach",
+    "venue": "Pullanhiod ALP School, Bavuparamba",
+    "image": "/events/rail-covers/move-india-pullanhiod-2026-poster.png",
+    "imageAlt": "IEEE MOVE India STEM Kit Outreach Program poster for Pullanhiod ALP School.",
+    "endOn": "2026-11-18"
+  },
+  {
+    "slug": "connected-autonomy-2026",
+    "title": "Connected Autonomy — How Vehicles Sense, Think & Communicate",
+    "dateLabel": "14 November 2026",
+    "summary": "This technical session explored autonomous vehicle perception, communication, decision-making and real-world safety challenges.",
+    "categoryLabel": "Lecture",
+    "venue": "Online",
+    "endOn": "2026-11-14"
+  },
+  {
+    "slug": "soldering-workshop-2026",
+    "title": "Soldering Workshop — Learn. Solder. Create.",
+    "dateLabel": "4 November 2026",
+    "summary": "The workshop was announced to cover electronic component identification, soldering techniques and practical PCB soldering.",
+    "categoryLabel": "Workshop",
+    "venue": "Electronics Workshop Lab, L Block, LBS College of Engineering, Kasaragod",
+    "endOn": "2026-11-04"
+  },
+  {
+    "slug": "zero2one-part-2-2026",
+    "title": "ZERO2ONE — Build Your First Project, Part 2",
+    "dateLabel": "28 October 2026",
+    "summary": "The second session was announced as a follow-up for students who had registered for the first ZERO2ONE workshop.",
+    "categoryLabel": "Workshop",
+    "venue": "Makerspace, LBS College of Engineering, Kasaragod",
+    "endOn": "2026-10-28"
+  },
+  {
+    "slug": "zero2one-2026",
+    "title": "ZERO2ONE — Build Your First Project",
+    "dateLabel": "14 October 2026",
+    "summary": "Announced as part of IEEE Day, this workshop invited students to build their first project.",
+    "categoryLabel": "Workshop",
+    "venue": "Makerspace, LBS College of Engineering, Kasaragod",
+    "endOn": "2026-10-14"
+  },
+  {
+    "slug": "re-campus-2026",
+    "title": "RE:Campus ’26 — Campus Innovation Challenge",
+    "dateLabel": "11–16 October 2026",
+    "summary": "The IEEE Day innovation challenge invited campus ideas. Its announcement offered reimbursement of up to ₹5,000 toward hardware costs for an implemented winning idea.",
+    "categoryLabel": "Competition",
+    "endOn": "2026-10-16"
+  },
+  {
+    "slug": "move-india-moothedath-2026",
+    "title": "IEEE MOVE India STEM Kit Outreach Program — Moothedath HSS",
+    "dateLabel": "6 October 2026",
+    "summary": "The outreach program announcement included hands-on STEM activities focused on climate change and sustainability.",
+    "categoryLabel": "Outreach",
+    "venue": "Moothedath Higher Secondary School, Taliparamba",
+    "image": "/events/rail-covers/move-india-moothedath-2026-poster.png",
+    "imageAlt": "IEEE MOVE India STEM Kit Outreach Program poster for Moothedath Higher Secondary School.",
+    "endOn": "2026-10-06"
+  },
+  {
+    "slug": "aircraft-electrification-2026",
+    "title": "Aircraft Electrification and Its Challenges",
+    "dateLabel": "28 September 2026",
+    "summary": "This Distinguished Lecture Program was announced to cover electrical systems, equipment health monitoring and electrification challenges in modern aircraft.",
+    "categoryLabel": "Lecture",
+    "venue": "Online",
+    "endOn": "2026-09-28"
+  },
+  {
+    "slug": "the-last-shift-2026",
+    "title": "The Last Shift — Bridging Students, Industry & Opportunities",
+    "dateLabel": "27 September 2026",
+    "summary": "Announced as part of NOVICIA, this session focused on connecting students with industry and career opportunities.",
+    "categoryLabel": "Industry session",
+    "venue": "ASAP Community Skill Park, Kasaragod",
+    "endOn": "2026-09-27"
+  },
+  {
+    "slug": "brainvolt-2026",
+    "title": "BRAINVOLT — IEEE IAS Quiz Competition",
+    "dateLabel": "19 August 2026",
+    "summary": "BRAINVOLT tested participants’ knowledge of current affairs and technology. The chapter published a recap and announced five prize placements.",
+    "categoryLabel": "Competition",
+    "venue": "New Block, LBS College of Engineering, Kasaragod",
+    "endOn": "2026-08-19"
+  },
+  {
+    "slug": "automation-iot-basics-2026",
+    "title": "Automation 101 + IoT Basics",
+    "dateLabel": "June 2026",
+    "summary": "A talk on the fundamentals of automation and IoT and how they are applied in industry.",
+    "categoryLabel": "Lecture",
+    "image": "/events/EV_05.jpg",
+    "imageAlt": "Automation 101 and IoT Basics poster"
+  },
+  {
+    "slug": "infographics-competition-2026",
+    "title": "Infographics Competition",
+    "dateLabel": "June 2026",
+    "summary": "Participants presented ideas and information as visual infographics.",
+    "categoryLabel": "Competition"
+  },
+  {
+    "slug": "inauguration-2025",
+    "title": "Inauguration Ceremony",
+    "dateLabel": "17 October 2025",
+    "summary": "The IEEE IAS student chapter inaugurated its program at LBS College of Engineering, Kasaragod.",
+    "categoryLabel": "Ceremony",
+    "venue": "SDPK Lab, LBS College of Engineering, Kasaragod",
+    "href": "/reports/2025/inauguration-ceremony.pdf",
+    "image": "/events/rail-covers/inauguration-2025.webp",
+    "imageAlt": "IEEE IAS chapter members and guests pose with the society banner at the inauguration.",
+    "endOn": "2025-10-17"
+  },
+  {
+    "slug": "onam-tech-fusion-2025",
+    "title": "Onam Tech-Fusion",
+    "dateLabel": "25 August 2025",
+    "summary": "The Onam program combined technical workshops and competitions with a celebration of Kerala’s traditions.",
+    "categoryLabel": "Workshop",
+    "href": "/reports/2025/Onam_Tech_Fusion_2025_Report.pdf",
+    "image": "/events/rail-covers/onam-tech-fusion-2025.webp",
+    "imageAlt": "Onam Tech-Fusion participants pose with gift bags in front of the event screen.",
+    "endOn": "2025-08-25"
+  },
+  {
+    "slug": "useless-projects-hackathon-2025",
+    "title": "Useless Projects — TinkerHub Hackathon",
+    "dateLabel": "August 2025",
+    "summary": "A hackathon focused on creating unconventional tech projects for fun and learning.",
+    "categoryLabel": "Competition",
+    "image": "/events/EV_04.jpg",
+    "imageAlt": "Useless Projects hackathon poster"
+  },
+  {
+    "slug": "startup-coffee-chat-2025",
+    "title": "Startup Coffee Chat — CS Manu Francis",
+    "dateLabel": "July 2025",
+    "summary": "An interactive session with CS Manu Francis about startup culture and innovation.",
+    "categoryLabel": "Lecture",
+    "image": "/events/EV_03.jpg",
+    "imageAlt": "Startup Coffee Chat event poster"
+  }
+]

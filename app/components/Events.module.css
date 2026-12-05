@@ -1,0 +1,381 @@
+.section {
+  --ink: #171d16;
+  --muted: #465647;
+  --green: #006b2c;
+  --mint: #7ffc97;
+  --line: #c6d3c3;
+  --paper: #f6f9f5;
+  --mono: var(--font-mono, monospace);
+  scroll-margin-top: 6rem;
+  background: #fff;
+  color: var(--ink);
+  padding: clamp(2.75rem, 6vw, 6.5rem) clamp(.85rem, 4.5vw, 3.5rem);
+}
+
+.layout {
+  max-width: 76rem;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(1.15rem, 3vw, 2.4rem);
+  align-items: start;
+}
+
+.sidebar,
+.feed {
+  min-width: 0;
+}
+
+.sidebar {
+  display: grid;
+  gap: 1rem;
+}
+
+.header h2 {
+  margin: .45rem 0 .65rem;
+  font-size: clamp(2.05rem, 6vw, 3.75rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+
+.header h2 em {
+  color: #617260;
+}
+
+.kickerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6rem;
+}
+
+.kicker,
+.count,
+.label,
+.cardMeta {
+  font-family: var(--mono);
+  font-size: .69rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.kicker {
+  color: var(--green);
+}
+
+.kicker::before {
+  content: "";
+  display: inline-block;
+  width: .42rem;
+  height: .42rem;
+  margin-right: .45rem;
+  border-radius: 50%;
+  background: var(--green);
+  vertical-align: .075em;
+}
+
+.count,
+.label,
+.intro {
+  color: var(--muted);
+}
+
+.intro {
+  max-width: 42ch;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.filters {
+  display: grid;
+  gap: .55rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.section :is(button, a):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.feed:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+.chips button,
+.actions button,
+.actions a,
+.more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.chips button {
+  min-height: 2rem;
+  padding-inline: .7rem;
+  font-family: var(--mono);
+  font-size: .69rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.chips button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.chips button:hover,
+.more:hover,
+.actions :is(button, a):hover {
+  border-color: var(--green);
+}
+
+.feed {
+  display: grid;
+  align-content: start;
+  block-size: clamp(18rem, 65svh, 48rem);
+  gap: clamp(.7rem, 2vw, 1.15rem);
+  overflow-y: auto;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+  padding: .25rem;
+}
+
+.more {
+  justify-self: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: clamp(4rem, 24vw, 6rem) minmax(0, 1fr);
+  grid-template-areas: "cover heading" "description description";
+  align-items: start;
+  gap: .65rem;
+  padding: clamp(.68rem, 1.9vw, 1.25rem);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.card:has(.actions) {
+  grid-template-areas: "cover heading" "description description" "actions actions";
+}
+
+.cover {
+  grid-area: cover;
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #e4ece2;
+}
+
+.cover img {
+  object-fit: contain;
+}
+
+.fallback {
+  padding: .3rem;
+  text-align: center;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: clamp(.63rem, 1.25vw, .8rem);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge {
+  position: absolute;
+  top: .24rem;
+  left: .24rem;
+  max-width: calc(100% - .48rem);
+  border-radius: .14rem;
+  background: var(--mint);
+  color: #002109;
+  padding: .16rem .27rem;
+  font: 700 .57rem/1.2 var(--mono);
+  text-transform: uppercase;
+}
+
+.cardHeading {
+  grid-area: heading;
+  min-width: 0;
+  display: grid;
+  gap: .32rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem .8rem;
+  flex-wrap: wrap;
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+
+.venue {
+  display: none;
+  color: var(--muted);
+}
+
+.cardHeading h3 {
+  font-size: clamp(.93rem, 2.35vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.description {
+  grid-area: description;
+  color: var(--muted);
+  font-size: clamp(.8rem, 1.5vw, .93rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  --brief-lines: 3;
+}
+
+.card[data-expanded="false"] .summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--brief-lines);
+  overflow: hidden;
+}
+
+.briefVenue {
+  margin-top: .45rem;
+  font-weight: 600;
+}
+
+.actions {
+  grid-area: actions;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem;
+  padding-top: .1rem;
+}
+
+.actions button,
+.actions a {
+  min-height: 2.25rem;
+  color: var(--green);
+}
+
+.actions button {
+  padding-inline: .7rem;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.actions a {
+  flex: none;
+  margin-inline-start: auto;
+  width: 2.25rem;
+}
+
+@media (max-width: 43.6875rem) {
+  .filters .label {
+    display: none;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: .25rem;
+  }
+
+  .chips button {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .actions {
+    border-top: 1px solid #dce6db;
+    padding-top: .38rem;
+  }
+
+  .actions button {
+    padding-inline: 0;
+    border-color: transparent;
+    background: transparent;
+  }
+}
+
+@media (min-width: 43.75rem) {
+  .card {
+    grid-template-columns: minmax(0, .42fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "cover heading" "cover description";
+    column-gap: clamp(.8rem, 2vw, 1.4rem);
+    row-gap: .55rem;
+  }
+
+  .card:has(.actions) {
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "cover heading" "cover description" "cover actions";
+  }
+
+  .venue {
+    display: inline;
+  }
+
+  .briefVenue {
+    display: none;
+  }
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, .46fr) minmax(0, 1fr);
+  }
+
+  .header h2 em {
+    display: block;
+  }
+
+  .filters {
+    padding-top: .65rem;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (pointer: coarse) {
+  .chips button,
+  .actions button,
+  .actions a {
+    min-height: 2.75rem;
+  }
+
+  .actions a {
+    width: 2.75rem;
+  }
+}

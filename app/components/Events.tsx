@@ -1,164 +1,187 @@
 "use client";
-import { useRef } from "react";
-import Image from "next/image";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
+import Image from "next/image";
+import { ArrowUpRight, ChevronsUpDown } from "lucide-react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import eventData from "./event-log-data.json";
+import styles from "./Events.module.css";
+
+const tracks = [
+  ["all", "All"],
+  ["Lecture", "Talks"],
+  ["Workshop", "Workshops"],
+  ["Competition", "Competitions"],
+  ["Outreach", "Outreach"],
+  ["Conclave", "Conclaves"],
+  ["Industry session", "Industry"],
+  ["Ceremony", "Ceremonies"],
+] as const;
+
+type Track = (typeof tracks)[number][0];
+type EventEntry = (typeof eventData)[number];
+
+const pageSize = 10;
+const indiaCalendar = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata", dateStyle: "short" });
+
+function getIndiaDate() {
+  return indiaCalendar.format(new Date());
 }
 
-const events = [
-  {
-    id: "EV-01",
-    title: "Inaugration Ceremony",
-    type: "Talk Session",
-    date: "OCT 2025",
-    desc: "Kickstarting the academic year with insights from industry leaders on emerging technologies.",
-    img: "/events/EV_01.jpg"
-  },
-  {
-    id: "EV-02",
-    title: "Onam Tech-Fusion",
-    type: "Workshops & Competitions",
-    date: "AUG 2025",
-    desc: "A blend of traditional festivities with modern tech workshops and competitive events.",
-    img: "/events/EV_02.jpg"
-  },
-  {
-    id: "EV-03",
-    title: "Startup Coffee Chat - CS Manu Francis",
-    type: "Talk Session",
-    date: "JUL 2025",
-    desc: "An interactive session with CS Manu Francis discussing startup culture and innovation.",
-    img: "/events/EV_03.jpg"
-  },
-  {
-    id: "EV-04",
-    title: "Useless Projects - Tinkerhub Hackathon",
-    type: "Competition",
-    date: "AUG 2025",
-    desc: "A hackathon focused on creating unconventional and 'useless' tech projects for fun and learning.",
-    img: "/events/EV_04.jpg"
-  },
-  {
-    id: "EV-05",
-    title: "The Automation 101 + IoT Basics Talk Session",
-    type: "Talk Session",
-    date: "JUNE 2026",
-    desc: "An insightful session on the fundamentals of Automation and IoT, exploring key concepts and real-world applications of emerging technologies.",
-    img: "/events/EV_05.jpg"
-  },
-  {
-    id: "EV-06",
-    title:"Infographics Competition",
-    type: "Competition",
-    date: "JUNE 2026",
-    desc: "A creative competition encouraging participants to present ideas and information through engaging,visually appealing infographics.",
-    img: "/events/EV_06.jpeg"
-  },
-  {
-    id: "EV-07",
-    title: "BrainVolt-Quiz Competition",
-    type: "Competition",
-    date: "AUG 2026",
-    desc: "An exciting quiz competition challenging participants knowledge of current affairs and technology.",
-    img: "/events/EV_07.jpeg"
-  }
-];
+function subscribeToDate(checkDate: () => void) {
+  const timer = window.setInterval(checkDate, 60_000);
+  return () => window.clearInterval(timer);
+}
 
-export default function Events() {
-  const sectionRef = useRef(null);
-  const triggerRef = useRef(null);
+function EventCard({ event, upcoming }: { event: EventEntry; upcoming: boolean }) {
+  const [expanded, setExpanded] = useState(false);
+  const [isTruncated, setIsTruncated] = useState(false);
+  const summaryRef = useRef<HTMLParagraphElement>(null);
+  const headingId = `event-log-${event.slug}`;
+  const briefId = `${headingId}-brief`;
 
-  useGSAP(() => {
-    const pin = gsap.fromTo(
-      triggerRef.current,
-      { x: 0 },
-      {
-        x: "-300vw", // Moves across based on the number of items
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          pin: true,
-          scrub: 1,
-          start: "top top",
-          end: "+=3000", // Length of the scroll
-        },
-      }
-    );
-    return () => pin.kill();
-  }, { scope: sectionRef });
+  useLayoutEffect(() => {
+    const summary = summaryRef.current;
+    if (!summary) return;
+
+    const measure = () => {
+      const style = getComputedStyle(summary);
+      const previewHeight = Number.parseFloat(style.lineHeight)
+        * Number.parseInt(style.getPropertyValue("--brief-lines"), 10);
+      const truncated = summary.scrollHeight > Math.ceil(previewHeight);
+      setIsTruncated(truncated);
+      if (!truncated) setExpanded(false);
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(summary);
+    document.fonts.addEventListener("loadingdone", measure);
+
+    return () => {
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", measure);
+    };
+  }, [event.summary]);
 
   return (
-    <section ref={sectionRef} id="events" className="overflow-hidden bg-white scroll-mt-24">
-      <div
-        ref={triggerRef}
-        className="relative flex h-[100svh] md:h-screen w-[400vw] items-center px-4 sm:px-[8vw] md:px-[10vw]"
-      >
-        
-        {/* Intro Slide */}
-        <div className="flex h-full w-screen flex-col justify-center pr-6 sm:pr-10 md:pr-20">
-          <span className="mb-4 font-mono text-[10px] sm:text-xs uppercase tracking-[0.5em] text-accent">/ 03 Operations</span>
-          <h2 className="text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none">
-            Event <br /> <span className="text-charcoal/10 italic">Log</span>
-          </h2>
-          <p className="mt-6 sm:mt-8 text-charcoal/40 font-mono text-[10px] uppercase tracking-widest animate-pulse">
-            Scroll to Navigate Timeline →
-          </p>
+    <article className={styles.card} data-event={event.slug} data-expanded={expanded} aria-labelledby={headingId}>
+      <div className={styles.cover}>
+        {event.image && event.imageAlt ? (
+          <Image
+            src={event.image}
+            alt={event.imageAlt}
+            fill
+            sizes="(max-width: 699px) 96px, (max-width: 1150px) 20vw, 230px"
+          />
+        ) : (
+          <span className={styles.fallback} aria-hidden="true">{event.categoryLabel}</span>
+        )}
+        {upcoming && <span className={styles.badge}>Upcoming</span>}
+      </div>
+
+      <div className={styles.cardHeading}>
+        <div className={styles.cardMeta}>
+          <span>{event.categoryLabel}{" // "}{event.dateLabel}</span>
+          {event.venue && <span className={styles.venue}>{event.venue}</span>}
         </div>
+        <h3 id={headingId} tabIndex={-1}>{event.title}</h3>
+      </div>
 
-        {/* Event Cards */}
-        {events.map((event, index) => (
-          <div key={index} className="flex h-full w-screen items-center justify-center px-4 sm:px-8 md:px-10">
-            <div className="relative grid grid-cols-1 md:grid-cols-2 w-full max-w-5xl gap-6 sm:gap-10 md:gap-12 items-center">
-              
-              {/* Image Side */}
-              <div className="relative aspect-video md:aspect-square overflow-hidden rounded-xl bg-gray-100 group">
-                <div className="absolute top-4 left-4 z-20 bg-accent px-3 py-1 font-mono text-[10px] font-bold text-white">
-                  {event.id}
-                </div>
-                <Image
-                  src={event.img}
-                  alt={event.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-accent/10 mix-blend-multiply" />
-              </div>
+      <div className={styles.description}>
+        <p className={styles.summary} id={briefId} ref={summaryRef}>{event.summary}</p>
+        {event.venue && <p className={styles.briefVenue}>{event.venue}</p>}
+      </div>
 
-              {/* Text Side */}
-              <div className="space-y-4 sm:space-y-6">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-accent border-b border-accent/20 pb-2">
-                  {event.type} {"//"} {event.date}
-                </span>
-                <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter leading-tight">
-                  {event.title}
-                </h3>
-                <p className="text-charcoal/60 text-sm leading-relaxed max-w-sm">
-                  {event.desc}
-                </p>
-                
-                <div className="pt-4 sm:pt-8">
-                  <button className="h-12 w-12 rounded-full border border-charcoal/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-300">
-                    <div className="w-1.5 h-1.5 rounded-full bg-charcoal" />
-                  </button>
-                </div>
-              </div>
+      {(isTruncated || event.href) && (
+        <div className={styles.actions}>
+          {isTruncated && (
+            <button type="button" aria-expanded={expanded} aria-controls={briefId} onClick={() => setExpanded(!expanded)}>
+              <ChevronsUpDown size={14} aria-hidden="true" />
+              {expanded ? "Collapse brief" : "Read full brief"}
+            </button>
+          )}
+          {event.href && (
+            <a
+              href={event.href}
+              aria-label={event.href.endsWith(".pdf") ? `Read ${event.title} report (PDF)` : `Visit official site for ${event.title}`}
+            >
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
 
-              {/* Background Number */}
-              <span className="absolute -bottom-6 -right-4 sm:-bottom-10 sm:-right-10 text-[7rem] sm:text-[11rem] md:text-[15rem] font-black text-charcoal/3 select-none pointer-events-none">
-                0{index + 1}
-              </span>
+export default function Events() {
+  const [track, setTrack] = useState<Track>("all");
+  const [limit, setLimit] = useState(pageSize);
+  const today = useSyncExternalStore(subscribeToDate, getIndiaDate, () => null);
+  const feedRef = useRef<HTMLDivElement>(null);
+  const nextHeadingRef = useRef<string | null>(null);
+  const matchingEvents = track === "all" ? eventData : eventData.filter((event) => event.categoryLabel === track);
+  const visibleEvents = matchingEvents.slice(0, limit);
+  const nextEvent = matchingEvents[limit];
+  const eventLabel = matchingEvents.length === 1 ? "event" : "events";
+
+  function selectTrack(nextTrack: Track) {
+    if (nextTrack === track) return;
+    setTrack(nextTrack);
+    setLimit(pageSize);
+    if (feedRef.current) feedRef.current.scrollTop = 0;
+  }
+
+  function showMore() {
+    if (!nextEvent) return;
+    nextHeadingRef.current = `event-log-${nextEvent.slug}`;
+    setLimit(limit + pageSize);
+  }
+
+  useLayoutEffect(() => {
+    const headingId = nextHeadingRef.current;
+    nextHeadingRef.current = null;
+    if (!headingId || !feedRef.current) return;
+    const heading = document.getElementById(headingId);
+    const card = heading?.closest("article");
+    if (!heading || !card) return;
+
+    const feed = feedRef.current;
+    heading.focus({ preventScroll: true });
+    feed.scrollTop += card.getBoundingClientRect().top - feed.getBoundingClientRect().top;
+  }, [limit]);
+
+  return (
+    <section id="events" aria-labelledby="event-log-heading" className={styles.section}>
+      <div className={styles.layout}>
+        <aside className={styles.sidebar}>
+          <header className={styles.header}>
+            <div className={styles.kickerRow}>
+              <p className={styles.kicker}>/ 03 Operations</p>
+              <p className={styles.count} aria-live="polite">
+                {nextEvent ? `${visibleEvents.length} of ${matchingEvents.length}` : visibleEvents.length} {eventLabel}
+              </p>
+            </div>
+            <h2 id="event-log-heading">Event <em>Log</em></h2>
+            <p className={styles.intro}>Explore IEEE IAS LBSCEK talks, workshops, competitions and outreach.</p>
+          </header>
+
+          <div className={styles.filters}>
+            <p className={styles.label}>Filter by track</p>
+            <div className={styles.chips} role="group" aria-label="Filter events by category">
+              {tracks.map(([key, label]) => (
+                <button key={key} type="button" aria-pressed={key === track} onClick={() => selectTrack(key)}>
+                  {key === "all" ? `All (${eventData.length})` : label}
+                </button>
+              ))}
             </div>
           </div>
-        ))}
+        </aside>
 
-        {/* Ending Spacer */}
-        <div className="w-[50vw] flex items-center justify-center">
-             <div className="w-px h-40 bg-linear-to-b from-accent to-transparent" />
+        <div ref={feedRef} className={styles.feed} role="region" aria-label="Event results" tabIndex={0}>
+          {visibleEvents.map((event) => (
+            <EventCard key={event.slug} event={event} upcoming={Boolean(today && event.endOn && event.endOn >= today)} />
+          ))}
+          {nextEvent && <button type="button" className={styles.more} onClick={showMore}>Show more events</button>}
         </div>
       </div>
     </section>
