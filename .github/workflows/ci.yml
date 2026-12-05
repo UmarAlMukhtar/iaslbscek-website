@@ -3,12 +3,15 @@ name: CI
 on:
   push:
   pull_request:
+  schedule:
+    - cron: '5 20 * * *' # 01:35 IST
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -22,3 +25,21 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test
+
+  refresh-event-archive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Trigger event revalidation
+        shell: bash
+        run: |
+          for path in / /events; do
+            status=$(curl --fail --silent --show-error --output /dev/null \
+              --write-out '%{http_code}' --connect-timeout 10 --max-time 20 \
+              --retry 2 --retry-max-time 50 "https://ieeeiaslbscek.vercel.app${path}")
+            printf '%s returned HTTP %s\n' "$path" "$status"
+            test "$status" = 200
+          done

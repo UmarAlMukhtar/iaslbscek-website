@@ -1,101 +1,70 @@
 "use client";
+
 import { useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+const links = [
+  { label: "Home", href: "#hero" },
+  { label: "About", href: "#about" },
+  { label: "Events", href: "#events" },
+  { label: "Committee", href: "#execom" },
+  { label: "Reports", href: "#reports" },
+];
+
+const membershipUrl = "https://www.ieee.org/membership-catalog/productdetail/showProductDetailPage.html?product=MEMIA034&searchResults=Y";
 
 export default function Navbar() {
-  const navRef = useRef(null);
-  const logoRef = useRef(null);
+  const menu = useRef<HTMLDetailsElement>(null);
+  const summary = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
-    gsap.to(navRef.current, {
-      backgroundColor: "rgba(251, 251, 251, 0.9)",
-      backdropFilter: "blur(12px)",
-      paddingTop: "0.5rem",
-      paddingBottom: "0.5rem",
-      scrollTrigger: {
-        trigger: "body",
-        start: "50px top",
-        end: "100px top",
-        scrub: true,
-      },
-    });
-
-    gsap.to(logoRef.current, {
-      scale: 0.8,
-      scrollTrigger: {
-        trigger: "body",
-        start: "50px top",
-        end: "100px top",
-        scrub: true,
-      },
-    });
-  }, { scope: navRef });
+  function closeMenu() {
+    if (menu.current) menu.current.open = false;
+  }
 
   return (
-    <nav 
-      ref={navRef} 
-      className="fixed top-0 left-0 w-full z-[100] px-6 py-6 transition-all duration-500 ease-out"
-    >
-      {/* Reduced width from max-w-7xl to max-w-5xl */}
-      <div className="max-w-5xl mx-auto flex justify-between items-center">
-        
-        {/* Logo Section - Image size kept as is */}
-        <div className="flex items-center w-[100px] md:w-[120px]"> 
-          <div 
-            ref={logoRef}
-            className="relative w-24 h-24 md:w-32 md:h-15" 
-          >
-            <Image
-              src="/ias-logo.svg"
-              alt="IEEE IAS LBSCEK logo"
-              fill
-              priority
-              className="object-contain"
-            />
-          </div>
-        </div>
-
-        {/* Links */}
-        <div className="hidden md:flex items-center gap-8">
-          {[
-            { label: "Home", href: "#hero" },
-            { label: "The Spec", href: "#about" },
-            { label: "Operations", href: "#events" },
-            { label: "Core Stack", href: "#execom" },
-            { label: "Archives", href: "#reports" },
-          ].map((item, i) => (
-            <a 
-              key={i}
-              href={item.href}
-              className="text-[10px] font-bold uppercase tracking-widest text-charcoal/60 hover:text-accent transition-colors"
-            >
-              0{i + 1}_{item.label.replace(" ", "_")}
-            </a>
+    <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-background">
+      <nav aria-label="Main navigation" className="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
+        <a href="#hero" className="flex min-h-11 min-w-0 shrink items-center">
+          <Image src="/ias-logo.svg" alt="IEEE IAS LBSCEK home" width={130} height={36} className="h-auto w-25 sm:w-32" />
+        </a>
+        <ul className="hidden items-center gap-6 lg:flex">
+          {links.map(({ label, href }) => (
+            <li key={href}>
+              <a href={href} className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline">{label}</a>
+            </li>
           ))}
-          
+        </ul>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <a
-            href="https://www.ieee.org/membership-catalog/productdetail/showProductDetailPage.html?product=MEMIA034&searchResults=Y"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2 bg-charcoal text-white text-[9px] font-bold uppercase tracking-widest rounded-full hover:bg-accent hover:text-charcoal transition-all shadow-lg shadow-charcoal/5"
+            href={membershipUrl}
+            className="inline-flex min-h-11 items-center rounded-full bg-charcoal px-3 text-sm font-semibold text-white hover:bg-accent-ink sm:px-5"
           >
-            Join_Now
+            Join IEEE IAS
           </a>
+          <details
+            ref={menu}
+            className="relative lg:hidden"
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && menu.current?.open) {
+                event.preventDefault();
+                closeMenu();
+                summary.current?.focus();
+              }
+            }}
+          >
+            <summary ref={summary} className="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-lg border border-charcoal/20 px-2 text-sm font-semibold [&::-webkit-details-marker]:hidden sm:px-3">
+              Menu <span aria-hidden="true">▾</span>
+            </summary>
+            <ul className="absolute top-full right-0 mt-2 w-48 rounded-xl border border-charcoal/15 bg-white p-2 shadow-lg">
+              {links.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} onClick={closeMenu} className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-charcoal/5">{label}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
-
-        {/* Mobile Menu Icon */}
-        <div className="md:hidden flex flex-col gap-1.5 w-6 cursor-pointer">
-           <div className="h-[2px] w-full bg-charcoal" />
-           <div className="h-[2px] w-2/3 bg-charcoal self-end" />
-        </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
