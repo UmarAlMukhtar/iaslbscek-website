@@ -1,165 +1,99 @@
-"use client";
-import { useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
+import { getEventHref, getEventStatus, siteEvents, type SiteEvent } from "../data/events";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
+const categoryLabels: Record<SiteEvent["category"], string> = {
+  workshop: "Workshop",
+  lecture: "Talk",
+  competition: "Competition",
+  outreach: "Outreach",
+  conclave: "Conclave",
+  ceremony: "Ceremony",
+  other: "Chapter event",
+};
+
+export function EventCards({
+  events,
+  now,
+  heading: Heading = "h3",
+}: {
+  events: readonly SiteEvent[];
+  now: Date;
+  heading?: "h3" | "h4";
+}) {
+  return (
+    <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {events.map((event) => {
+        const href = getEventHref(event);
+        return (
+          <li key={event.slug} className="rounded-xl border border-neutral-300 bg-white text-neutral-950">
+            <article className="h-full">
+              {event.image && event.imageAlt && (
+                <div className="relative aspect-[2/1] overflow-hidden rounded-t-xl bg-neutral-100">
+                  <Image
+                    src={event.image}
+                    alt={event.imageAlt}
+                    fill
+                    sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              )}
+              <div className="space-y-3 p-5">
+                <p className="flex flex-wrap gap-x-2 gap-y-1 text-sm font-medium text-neutral-700">
+                  <span>{categoryLabels[event.category]}</span>
+                  <span aria-hidden="true">·</span>
+                  {event.startDate ? <time dateTime={event.startDate}>{event.dateLabel}</time> : <span>{event.dateLabel}</span>}
+                  {getEventStatus(event, now) === "upcoming" && <span className="font-semibold text-green-900">Upcoming</span>}
+                </p>
+                <Heading className="text-xl leading-snug font-bold tracking-tight">
+                  {href?.startsWith("/events/") ? (
+                    <Link className="underline decoration-2 underline-offset-4" href={href} prefetch={false}>
+                      {event.title}
+                    </Link>
+                  ) : href ? (
+                    <a className="underline decoration-2 underline-offset-4" href={href}>
+                      {event.title}{href.endsWith(".pdf") ? " (PDF)" : ""}
+                    </a>
+                  ) : event.title}
+                </Heading>
+                <p className="text-sm leading-relaxed text-neutral-700">{event.summary}</p>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
-const events = [
-  {
-    id: "EV-01",
-    title: "Inaugration Ceremony",
-    type: "Talk Session",
-    date: "OCT 2025",
-    desc: "Kickstarting the academic year with insights from industry leaders on emerging technologies.",
-    img: "/events/EV_01.jpg"
-  },
-  {
-    id: "EV-02",
-    title: "Onam Tech-Fusion",
-    type: "Workshops & Competitions",
-    date: "AUG 2025",
-    desc: "A blend of traditional festivities with modern tech workshops and competitive events.",
-    img: "/events/EV_02.jpg"
-  },
-  {
-    id: "EV-03",
-    title: "Startup Coffee Chat - CS Manu Francis",
-    type: "Talk Session",
-    date: "JUL 2025",
-    desc: "An interactive session with CS Manu Francis discussing startup culture and innovation.",
-    img: "/events/EV_03.jpg"
-  },
-  {
-    id: "EV-04",
-    title: "Useless Projects - Tinkerhub Hackathon",
-    type: "Competition",
-    date: "AUG 2025",
-    desc: "A hackathon focused on creating unconventional and 'useless' tech projects for fun and learning.",
-    img: "/events/EV_04.jpg"
-  },
-  {
-    id: "EV-05",
-    title: "The Automation 101 + IoT Basics Talk Session",
-    type: "Talk Session",
-    date: "JUNE 2026",
-    desc: "An insightful session on the fundamentals of Automation and IoT, exploring key concepts and real-world applications of emerging technologies.",
-    img: "/events/EV_05.jpg"
-  },
-  {
-    id: "EV-06",
-    title:"Infographics Competition",
-    type: "Competition",
-    date: "JUNE 2026",
-    desc: "A creative competition encouraging participants to present ideas and information through engaging,visually appealing infographics.",
-    img: "/events/EV_06.jpeg"
-  },
-  {
-    id: "EV-07",
-    title: "BrainVolt-Quiz Competition",
-    type: "Competition",
-    date: "AUG 2026",
-    desc: "An exciting quiz competition challenging participants knowledge of current affairs and technology.",
-    img: "/events/EV_07.jpeg"
-  }
-];
-
 export default function Events() {
-  const sectionRef = useRef(null);
-  const triggerRef = useRef(null);
-
-  useGSAP(() => {
-    const pin = gsap.fromTo(
-      triggerRef.current,
-      { x: 0 },
-      {
-        x: "-300vw", // Moves across based on the number of items
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          pin: true,
-          scrub: 1,
-          start: "top top",
-          end: "+=3000", // Length of the scroll
-        },
-      }
-    );
-    return () => pin.kill();
-  }, { scope: sectionRef });
+  const now = new Date();
+  const byDate = (a: SiteEvent, b: SiteEvent) => a.sortKey.localeCompare(b.sortKey);
+  const upcoming = siteEvents.filter((event) => getEventStatus(event, now) === "upcoming").sort(byDate).slice(0, 3);
+  const past = siteEvents.filter((event) => getEventStatus(event, now) === "past").sort((a, b) => byDate(b, a)).slice(0, 3);
 
   return (
-    <section ref={sectionRef} id="events" className="overflow-hidden bg-white scroll-mt-24">
-      <div
-        ref={triggerRef}
-        className="relative flex h-[100svh] md:h-screen w-[400vw] items-center px-4 sm:px-[8vw] md:px-[10vw]"
-      >
-        
-        {/* Intro Slide */}
-        <div className="flex h-full w-screen flex-col justify-center pr-6 sm:pr-10 md:pr-20">
-          <span className="mb-4 font-mono text-[10px] sm:text-xs uppercase tracking-[0.5em] text-accent">/ 03 Operations</span>
-          <h2 className="text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none">
-            Event <br /> <span className="text-charcoal/10 italic">Log</span>
-          </h2>
-          <p className="mt-6 sm:mt-8 text-charcoal/40 font-mono text-[10px] uppercase tracking-widest animate-pulse">
-            Scroll to Navigate Timeline →
-          </p>
+    <section id="events" aria-labelledby="events-heading" className="scroll-mt-24 bg-neutral-50 px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-6xl space-y-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="events-heading" className="text-4xl font-black tracking-tight sm:text-5xl">Events</h2>
+          <Link className="min-h-11 inline-flex items-center rounded-full border border-neutral-500 px-5 font-semibold hover:bg-neutral-100" href="/events" prefetch={false}>
+            View all events
+          </Link>
         </div>
-
-        {/* Event Cards */}
-        {events.map((event, index) => (
-          <div key={index} className="flex h-full w-screen items-center justify-center px-4 sm:px-8 md:px-10">
-            <div className="relative grid grid-cols-1 md:grid-cols-2 w-full max-w-5xl gap-6 sm:gap-10 md:gap-12 items-center">
-              
-              {/* Image Side */}
-              <div className="relative aspect-video md:aspect-square overflow-hidden rounded-xl bg-gray-100 group">
-                <div className="absolute top-4 left-4 z-20 bg-accent px-3 py-1 font-mono text-[10px] font-bold text-white">
-                  {event.id}
-                </div>
-                <Image
-                  src={event.img}
-                  alt={event.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-accent/10 mix-blend-multiply" />
-              </div>
-
-              {/* Text Side */}
-              <div className="space-y-4 sm:space-y-6">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-accent border-b border-accent/20 pb-2">
-                  {event.type} {"//"} {event.date}
-                </span>
-                <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter leading-tight">
-                  {event.title}
-                </h3>
-                <p className="text-charcoal/60 text-sm leading-relaxed max-w-sm">
-                  {event.desc}
-                </p>
-                
-                <div className="pt-4 sm:pt-8">
-                  <button className="h-12 w-12 rounded-full border border-charcoal/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-300">
-                    <div className="w-1.5 h-1.5 rounded-full bg-charcoal" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Background Number */}
-              <span className="absolute -bottom-6 -right-4 sm:-bottom-10 sm:-right-10 text-[7rem] sm:text-[11rem] md:text-[15rem] font-black text-charcoal/3 select-none pointer-events-none">
-                0{index + 1}
-              </span>
-            </div>
-          </div>
-        ))}
-
-        {/* Ending Spacer */}
-        <div className="w-[50vw] flex items-center justify-center">
-             <div className="w-px h-40 bg-linear-to-b from-accent to-transparent" />
-        </div>
+        {upcoming.length > 0 ? (
+          <section className="space-y-4" aria-labelledby="upcoming-events-heading">
+            <h3 id="upcoming-events-heading" className="text-2xl font-bold tracking-tight">Upcoming events</h3>
+            <EventCards events={upcoming} now={now} heading="h4" />
+          </section>
+        ) : <p className="text-neutral-700">No upcoming events are announced.</p>}
+        {past.length > 0 && (
+          <section className="space-y-4" aria-labelledby="past-events-heading">
+            <h3 id="past-events-heading" className="text-2xl font-bold tracking-tight">Past events</h3>
+            <EventCards events={past} now={now} heading="h4" />
+          </section>
+        )}
       </div>
     </section>
   );

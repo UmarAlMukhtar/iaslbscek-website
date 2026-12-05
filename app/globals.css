@@ -1,72 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* Define custom colors */
-  --color-background: #FBFBFB;
-  --color-surface: #FFFFFF;
-  --color-accent: #98FB98; /* Your Pale Green */
-  --color-charcoal: #1A1A1A;
-  
-  /* Define custom spacing or transitions if needed */
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --color-background: #fbfbfb;
+  --color-surface: #fff;
+  --color-accent: #98fb98;
+  --color-accent-ink: #006b32;
+  --color-charcoal: #1a1a1a;
 }
 
-/* Base styles using the new theme variables */
+@theme inline {
+  --font-sans: var(--font-geist-sans, system-ui), sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
-    @apply bg-background text-charcoal antialiased;
-    font-family: 'Inter', sans-serif;
+    @apply bg-background font-sans text-charcoal antialiased;
   }
 
-  /* Scrollbar styling (transparent track + accent thumb) */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-accent) transparent;
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
-  *::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+  #main-content {
+    scroll-margin-top: 5rem;
   }
-
-  *::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background-color: var(--color-accent);
-    border-radius: 9999px;
-    border: 3px solid transparent;
-    background-clip: content-box;
-  }
-
-  *::-webkit-scrollbar-thumb:hover {
-    border-width: 2px;
-  }
-}
-
-/* Custom utilities */
-@layer utilities {
-  .glass-light {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-  }
-
-  .glow-green {
-    box-shadow: 0 0 20px rgba(152, 251, 152, 0.4);
-  }
-}
-
-@keyframes scan {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(800%); }
-}
-
-.animate-scan {
-  animation: scan 2s linear infinite;
 }
