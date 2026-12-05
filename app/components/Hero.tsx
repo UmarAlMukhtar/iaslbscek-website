@@ -166,6 +166,12 @@ const Hero = () => {
               Architecting Industrial Innovation <br /> Through Technical Excellence
             </p>
           </div>
+          <a
+            href="https://align-26.vercel.app/"
+            className="mt-6 inline-flex min-h-11 items-center rounded-full bg-charcoal px-5 py-2 text-sm font-semibold text-white hover:bg-charcoal/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal"
+          >
+            Explore ALIGN ’26
+          </a>
         </div>
 
         {/* Video Background with Parallax Wrapper */}

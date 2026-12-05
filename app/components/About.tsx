@@ -81,7 +81,7 @@ export default function About() {
               IEEE Industry Applications Society (IAS) at LBSCEK is a technical collective dedicated to bridging the gap between theoretical electrical engineering and real-world industrial systems.
             </p>
             <p className="text-charcoal/50 leading-relaxed text-sm italic">
-              "To be the world’s leading professional association for the advancement of technology for humanity."
+              &quot;To be the world’s leading professional association for the advancement of technology for humanity.&quot;
             </p>
           </div>
 

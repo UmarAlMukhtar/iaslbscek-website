@@ -1,8 +1,6 @@
 "use client";
 import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { Instagram, Linkedin, Mail, MapPin, Globe } from "lucide-react";
+import { Instagram, Linkedin, Mail, MapPin } from "lucide-react";
 
 export default function Footer() {
   const container = useRef(null);
@@ -57,15 +55,12 @@ export default function Footer() {
             <div className="space-y-6">
               <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent">Connect</h4>
               <div className="flex flex-wrap gap-4">
-                <a href="https://www.linkedin.com/showcase/ieee-industry-applications-society-lbscek/" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:text-charcoal transition-all">
-                  <Linkedin size={18} />
+                <a href="https://www.linkedin.com/showcase/ieee-ias-lbscek/" aria-label="IEEE IAS LBSCEK on LinkedIn" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:text-charcoal transition-all">
+                  <Linkedin size={18} aria-hidden="true" />
                 </a>
-                <a href="https://www.instagram.com/ieee.ias.sbc.lbscek/" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:text-charcoal transition-all">
-                  <Instagram size={18} />
+                <a href="https://www.instagram.com/ieee.ias.lbscek/" aria-label="IEEE IAS LBSCEK on Instagram" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:text-charcoal transition-all">
+                  <Instagram size={18} aria-hidden="true" />
                 </a>
-                {/* <a href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:text-charcoal transition-all">
-                  <Globe size={18} />
-                </a> */}
               </div>
             </div>
           </div>
@@ -75,7 +70,7 @@ export default function Footer() {
         <div className="pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-6">
              <div className="font-mono text-[9px] text-white/20 uppercase tracking-[0.5em]">
-               // SYSTEM_STABLE_V1.0
+               {"// SYSTEM_STABLE_V1.0"}
              </div>
              <div className="font-mono text-[9px] text-white/20 uppercase tracking-[0.5em]">
                [ SESSION: 2025-26 ]
