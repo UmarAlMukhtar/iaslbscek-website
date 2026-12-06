@@ -20,7 +20,7 @@ export default function Footer() {
             <div>
               <h3 className="text-4xl font-black tracking-tighter uppercase mb-4">
                 IEEE <span className="text-accent italic">IAS</span> <br />
-                LBSCEK
+                SBC LBSCEK
               </h3>
               <p className="text-white/50 max-w-sm text-sm leading-relaxed font-light">
                 The Industry Applications Society at LBS College of Engineering, Kasaragod. 
@@ -28,15 +28,21 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 text-[10px] font-mono uppercase tracking-[0.2em] text-white/40">
-              <div className="flex items-center gap-3">
-                <MapPin size={14} className="text-accent" />
+            <div className="flex flex-col items-start gap-4 font-mono text-[10px] tracking-[0.2em] text-white/70">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=LBS+College+of+Engineering%2C+Povval%2C+Kasaragod%2C+Kerala+671542"
+                className="flex items-center gap-3 underline underline-offset-4 hover:text-accent focus-visible:text-accent"
+              >
+                <MapPin size={14} className="shrink-0 text-accent" aria-hidden="true" />
                 <span>Povval, Kasaragod, Kerala - 671542</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail size={14} className="text-accent" />
-                <span>ieeeias@lbscek.ac.in</span>
-              </div>
+              </a>
+              <a
+                href="mailto:ieee.ias.sbc.lbscek@gmail.com"
+                className="flex items-center gap-3 underline underline-offset-4 hover:text-accent focus-visible:text-accent"
+              >
+                <Mail size={14} className="shrink-0 text-accent" aria-hidden="true" />
+                <span className="wrap-anywhere">ieee.ias.sbc.lbscek@gmail.com</span>
+              </a>
             </div>
           </div>
 
