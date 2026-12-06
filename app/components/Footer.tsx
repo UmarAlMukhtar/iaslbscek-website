@@ -31,6 +31,8 @@ export default function Footer() {
             <div className="flex flex-col items-start gap-4 font-mono text-[10px] tracking-[0.2em] text-white/70">
               <a
                 href="https://www.google.com/maps/search/?api=1&query=LBS+College+of+Engineering%2C+Povval%2C+Kasaragod%2C+Kerala+671542"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 underline underline-offset-4 hover:text-accent focus-visible:text-accent"
               >
                 <MapPin size={14} className="shrink-0 text-accent" aria-hidden="true" />
@@ -84,8 +86,8 @@ export default function Footer() {
           </div>
           
           <div className="text-[9px] font-mono text-white/40 uppercase tracking-widest text-center md:text-right">
-            Designed & Engineered by <br />
-            <span className="text-white/80 font-bold">LBSCEK Web Team</span>
+            Webmaster <br />
+            <span className="text-white/80 font-bold">IEEE IAS LBSCEK</span>
           </div>
         </div>
       </div>
